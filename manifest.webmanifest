@@ -1,0 +1,16 @@
+{
+  "name": "Porta Fracta : Manipulus Fortis",
+  "short_name": "Porta Fracta",
+  "description": "Jeu de fan : un manipule en uniformes d'autrefois enfonce les portes, monte les étages et affronte cinq chefs.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0a10",
+  "theme_color": "#14100c",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

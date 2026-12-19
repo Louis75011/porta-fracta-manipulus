@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Porta Fracta : Manipulus Fortis</title>
+    <meta name="description" content="Jeu de fan : un manipule de soldats en uniformes d’autrefois enfonce les portes, monte les étages et affronte cinq chefs. Un ou deux joueurs, clavier, manette ou écran tactile.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="La salle de jeux">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Porta Fracta : Manipulus Fortis">
+    <meta property="og:description" content="Tactique en vue de côté : portes à enfoncer, étages à nettoyer, escouade qui progresse, cinq chefs.">
+    <meta property="og:url" content="https://porta-fracta-manipulus.vercel.app/">
+    <meta property="og:image" content="https://porta-fracta-manipulus.vercel.app/img/partage.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Porta Fracta : trois soldats en uniformes d’autrefois devant une porte enfoncée">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://porta-fracta-manipulus.vercel.app/img/partage.jpg?v=1">
+    <meta name="theme-color" content="#14100c">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Porta Fracta">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="en-mission">
+    <div id="app-frame">
+        <canvas id="jeu" width="960" height="540" aria-label="Zone de jeu"></canvas>
+        <div id="ecran" class="ecran" hidden></div>
+        <div id="app-version" class="version"></div>
+    </div>
+    <noscript>Ce jeu demande JavaScript.</noscript>
+    <script src="js/intro.js"></script>
+    <script src="js/socle.js"></script>
+    <script src="js/tactile.js"></script>
+    <script src="js/donnees.js"></script>
+    <script src="js/missions.js"></script>
+    <script src="js/niveaux.js"></script>
+    <script src="js/sauvegarde.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/moteur.js"></script>
+    <script src="js/ia.js"></script>
+    <script src="js/rendu.js"></script>
+    <script src="js/entrees.js"></script>
+    <script src="js/recit.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/aide.js"></script>
+    <script src="js/extras.js"></script>
+</body>
+</html>

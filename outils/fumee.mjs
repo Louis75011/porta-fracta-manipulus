@@ -1,0 +1,27 @@
+// Quick smoke test: title, story, camp, one mission for a few seconds, a screenshot.
+import { startServer, launch, openPage } from './base.mjs';
+const { server, url } = await startServer();
+const browser = await launch();
+const { page, errors } = await openPage(browser, url);
+const ok = (n, c) => console.log((c ? 'OK   ' : 'FAIL ') + n);
+await page.screenshot({ path: '.tmp/titre.png' });
+await page.click('[data-act="nouvelle"]');
+await page.waitForSelector('[data-act="recit-suite"]');
+for (let i = 0; i < 4; i++) await page.click('[data-act="recit-suite"]');
+await page.waitForSelector('.onglets');
+ok('camp reached', await page.evaluate(() => App.ecran === 'camp'));
+await page.screenshot({ path: '.tmp/camp.png' });
+await page.click('[data-act="briefing"][data-id="rue"]');
+await page.screenshot({ path: '.tmp/briefing.png' });
+await page.click('[data-act="partir"]');
+await page.waitForTimeout(1500);
+await page.keyboard.down('KeyD');
+await page.waitForTimeout(2500);
+await page.keyboard.up('KeyD');
+await page.keyboard.press('KeyF');
+await page.screenshot({ path: '.tmp/mission.png' });
+console.log('errors so far:', errors.join('\n') || 'none');
+const st = await page.evaluate(() => ({ ecran: App.ecran, x: Math.round(jeu.soldats[0].x), n: jeu.ennemis.length, t: jeu.t.toFixed(1) }));
+console.log(JSON.stringify(st));
+console.log('errors:', errors.length ? errors.join('\n') : 'none');
+await browser.close(); server.close();
