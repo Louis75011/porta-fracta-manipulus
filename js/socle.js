@@ -22,6 +22,7 @@
  *   saveKeys: ['localStorage-key'],        what the save code carries ('prefix*' allowed).
  *                                          Settings, records and seen guides are always included.
  *   records: () => [['Label', 'value']]    shows "Records" in the menu
+ *   rotation: true,                        phone held upright: shows a line advising to turn it
  *   guide: () => [{ title, text, at }]     3 or 4 bubbles for the current screen; shows "Comment jouer".
  *                                          at: CSS selector, element, {x,y,w,h} in viewport pixels, or a
  *                                          function returning one of these. Hidden or missing: centred.
@@ -32,6 +33,9 @@
  *   Salle.firstGuide(key = 'main', steps?) -> Promise<boolean>
  *                                           show them once per device and key, at the first real game
  *   Salle.resetGuides()                     forget what was seen: the next game shows them again
+ *
+ * Story screens (opening, ending) use the same bubbles: no `at` (centred), and `ok` renames the last button:
+ *   Salle.firstGuide('recit', [{ title, text, ok: 'En avant' }]);   Salle.guide([{ title, text, ok: 'Amen' }]);
  *
  * Salle.open(), Salle.close(), Salle.isOpen(), Salle.confirm(text, opts) -> Promise<boolean>,
  * Salle.goPortal(), Salle.volume(), Salle.difficulty()
@@ -222,6 +226,14 @@
     ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'touchstart', 'touchend'].forEach((type) => {
       [root, guide_root].forEach((layer) => layer.addEventListener(type, (event) => event.stopPropagation()));
     });
+  }
+
+  // A wide game on a phone held upright is tiny: one line says so. Hidden when the touch pad (tactile.js) shows its own.
+  function rotation_tip() {
+    const style = element('style');
+    style.textContent = '.sj-turn{display:none}@media (orientation:portrait) and (pointer:coarse){body:not(.tact-on) .sj-turn{display:block;position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2147481000;padding:10px 12px;border:1px solid #d9a441;border-radius:10px;background:rgba(21,22,43,.9);color:#f6c453;font:15px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none}}';
+    document.head.appendChild(style);
+    document.body.appendChild(element('div', 'sj-turn', 'Tournez le téléphone en paysage pour une vue plus grande.'));
   }
 
   function highlight() {
@@ -540,7 +552,7 @@
     };
     const last = at === steps.length - 1;
     if (!last) button('Passer', end_guide);
-    button(last ? 'C\u2019est parti !' : 'Suivant', last ? end_guide : () => { guide_state.at += 1; draw_guide(); });
+    button(last ? (step.ok || 'C\u2019est parti !') : 'Suivant', last ? end_guide : () => { guide_state.at += 1; draw_guide(); });
     index = items.length - 1;
     highlight();
     place_guide();
@@ -727,6 +739,7 @@
       window.addEventListener('gamepaddisconnected', mark_pad);
       mark_pad();
     }
+    if (options.rotation) rotation_tip();
     apply_volume();
     if (options.difficulty && options.onDifficulty) options.onDifficulty(settings.difficulty);
   }
