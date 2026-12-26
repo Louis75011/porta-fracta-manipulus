@@ -2,7 +2,7 @@
 
 /* Common Pause menu of the hall, touch controls, service worker, version and start-up. */
 
-const GAME_VERSION = '1.0.1';
+const GAME_VERSION = '1.1.0';
 
 const CONTROLS = [
     ['Bouger', 'Z Q S D ou flèches', 'Stick gauche'],
