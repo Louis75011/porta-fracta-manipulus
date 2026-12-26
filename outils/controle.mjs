@@ -31,7 +31,8 @@ const shell = [...sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];')).matchAll
 check('sw.js : tous les fichiers de la coquille existent', shell.every((f) => fs.existsSync(path.join(root, f))), shell.filter((f) => !fs.existsSync(path.join(root, f))));
 const scripts = [...index.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
 check('sw.js : tous les scripts de la page y sont', scripts.every((s) => shell.includes(s)), scripts.filter((s) => !shell.includes(s)));
-check('index.html charge intro.js en premier puis socle.js', scripts[0] === 'js/intro.js' && scripts[1] === 'js/socle.js');
+// bande.js (trailer) sits just before socle.js so that the keyboard stays with it while it plays
+check('index.html charge intro.js en premier puis socle.js', scripts[0] === 'js/intro.js' && scripts.filter((s) => s !== 'js/bande.js')[1] === 'js/socle.js');
 const own = ['index.html', 'manifest.webmanifest', 'README.md', ...fs.readdirSync(path.join(root, 'js')).filter((f) => f.endsWith('.js') && !['socle.js', 'intro.js', 'tactile.js'].includes(f)).map((f) => 'js/' + f)];
 const dashes = own.filter((f) => fs.existsSync(path.join(root, f)) && /[\u2013\u2014]/.test(read(f)));
 check('textes sans tiret long ni demi-cadratin', dashes.length === 0, dashes);

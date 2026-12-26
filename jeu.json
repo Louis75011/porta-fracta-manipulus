@@ -3,7 +3,7 @@
   "titre": "Porta Fracta : Manipulus Fortis",
   "simili": "Simili de Door Kickers, en vue de côté et en uniformes d'autrefois",
   "url": "https://porta-fracta-manipulus.vercel.app",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "versionDans": [
     "js/extras.js",
     "sw.js"
@@ -11,7 +11,8 @@
   "communs": [
     "js/socle.js",
     "js/intro.js",
-    "js/tactile.js"
+    "js/tactile.js",
+    "js/bande.js"
   ],
   "compilation": false,
   "devise": "Sub umbra alarum tuarum"
